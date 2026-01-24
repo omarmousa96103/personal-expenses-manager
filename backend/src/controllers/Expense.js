@@ -93,3 +93,34 @@ export const deleteExpense = async (req, res) => {
     });
   }
 };
+ 
+
+// listing expenses with pagination and filtering by date and category
+
+export const listExpenses = async (req, res) => {
+
+    try{
+        const {userId, page, limit, startDate, endDate, category} = req.query;
+        if(!userId){
+            return res.status(400).json({message: 'userId is required'});
+        }
+        const query = { userId };
+        if(startDate && endDate){
+            query.date = { $gte: new Date(startDate), $lte: new Date(endDate) };
+        }
+        const expenses = await Expense.find(query)
+            .limit(limit)
+            .skip((page - 1) * limit);
+
+        res.status(200).json({
+            message: 'Expenses listed successfully',
+            expenses
+        });
+    }
+    catch(error){
+        res.status(500).json({
+            message: 'Server error',    
+            error: error.message
+        });
+    }
+};
