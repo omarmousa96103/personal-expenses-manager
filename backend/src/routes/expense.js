@@ -7,24 +7,26 @@
 import express from 'express';
 
 import { createExpense, updateExpense, deleteExpense, listExpenses } from '../controllers/Expense';
+import { validateObjectId } from '../middleware/validateObjectId';
+import { validateObjectId } from '../middleware/validateObjectId';
 
 
 // this creates the mini app
 const router = express.Router();
 
-router.post('/', createExpense);
+router.post('/', validateExpense, createExpense);
 
 // update expense
 
-router.put('/:id', updateExpense);
+router.put('/:id', validateObjectId('id'), updateExpense);
 
 // delete expense
 
-router.delete('/:id', deleteExpense);
+router.delete('/:id', validateObjectId('id'),deleteExpense);
 
 // list expenses
 
 router.get('/', listExpenses);
 
-
+// always have the order of router.action('/id', middleware, controller)
 export default router;
