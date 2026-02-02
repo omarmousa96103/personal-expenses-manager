@@ -1,0 +1,136 @@
+# 💰 Personal Expenses Management System (Backend)
+
+A RESTful backend API built with **Node.js**, **Express.js**, and **MongoDB** for managing personal expenses.  
+The system allows users to create, update, delete, and list expenses with pagination and filtering.
+
+---
+
+## 🧠 Project Overview
+
+This project focuses on building a **clean backend architecture** using:
+
+- Models (Mongoose schemas)
+- Services (business logic)
+- Controllers (HTTP handling)
+- Routes (API endpoints)
+
+The goal is to keep the codebase modular, readable, and scalable.
+
+---
+
+## 🏗 Tech Stack
+
+- **Node.js**
+- **Express.js**
+- **MongoDB**
+- **Mongoose**
+- **ES Modules**
+- **Git**
+
+---
+
+## 📁 Project Structure
+
+src/
+├── models/
+│ ├── User.js
+│ └── Expense.js
+│
+├── services/
+│ └── expense.service.js
+│
+├── controllers/
+│ └── expense.controller.js
+│
+├── routes/
+│ └── expense.routes.js
+│
+├── app.js
+└── server.js
+
+
+---
+
+## 📦 Entities
+
+### User
+```ts
+{
+  name: string,
+  email: string
+}
+Expense
+{
+  userId: ObjectId,
+  amount: number,
+  category: string,
+  description?: string,
+  date: Date
+}
+🚀 API Features
+Expenses
+Create an expense
+
+Update an expense
+
+Delete an expense
+
+List expenses
+
+Pagination
+
+Filtering by date range
+
+Filtering by category
+
+🔌 API Endpoints
+Create Expense
+POST /expenses
+Update Expense
+PUT /expenses/:id
+Delete Expense
+DELETE /expenses/:id
+List Expenses
+GET /expenses?userId=&page=&limit=&category=&startDate=&endDate=
+🧩 Architecture Notes
+Routes only map endpoints to controllers
+
+Controllers handle HTTP requests and responses
+
+Services contain business logic and database operations
+
+Models define MongoDB schemas using Mongoose
+
+This separation ensures:
+
+Easier testing
+
+Cleaner code
+
+Better scalability
+
+▶️ Getting Started
+1️⃣ Install dependencies
+npm install
+2️⃣ Set environment variables
+Create a .env file:
+
+PORT=3000
+MONGO_URI=your_mongodb_connection_string
+3️⃣ Run the server
+npm run dev
+🛠 Current Status
+✅ Expense CRUD
+✅ Pagination & filtering
+✅ Modular backend architecture
+
+🔜 Authentication
+🔜 Validation middleware
+🔜 Unit & integration tests
+
+📌 Notes
+This project currently focuses on backend logic only.
+No frontend or authentication layer has been added yet.
+
+👤 Author
+Omar Mousa
